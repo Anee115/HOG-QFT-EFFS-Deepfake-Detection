@@ -1,4 +1,3 @@
-# HOG-QFT-EFFS-Deepfake-Detection
 # Quaternion Fourier–HOG Feature Fusion for Deepfake Detection
 
 This repository contains the implementation and experimental resources for the
