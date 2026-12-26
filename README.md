@@ -1,28 +1,36 @@
 # Quaternion Fourier–HOG Feature Fusion for Deepfake Detection
 
-This repository contains the implementation and experimental resources for the
-proposed HOG–QFT–EFFS deepfake detection framework.
+## Overview
 
-The framework combines spatial information extracted using Histogram of Oriented
-Gradients (HOG) with frequency-domain descriptors derived from a fixed-axis
-Quaternion Fourier Transform (QFT). The heterogeneous feature streams are refined
-through an Enhanced Feature Fusion Stage (EFFS) and subsequently classified using
-a multilayer perceptron classification head (MLP-Head).
+This repository provides the implementation and experimental resources for the proposed HOG–QFT–EFFS deepfake detection framework.
 
-The framework is evaluated on three benchmark datasets: The Face Deepfake
-Detection Challenge (FDDC), Celeb-DF(V2), and FaceForensics++ (FF++). Across five
-independent random seeds, the proposed method achieves accuracies of
-97.60 ± 1.19%, 98.26 ± 0.26%, and 81.03 ± 6.68% on FDDC, Celeb-DF(V2), and
-FF++, respectively, with corresponding ROC-AUC values of 99.74 ± 0.18%,
-98.86 ± 1.01%, and 91.65 ± 1.88%.
+The framework integrates spatial-gradient information extracted using Histogram of Oriented Gradients (HOG) with magnitude and phase-derived frequency features obtained through a fixed-axis Quaternion Fourier Transform (QFT). These heterogeneous feature representations are refined through an Enhanced Feature Fusion Stage (EFFS) before classification using a multilayer perceptron (MLP) head.
 
-A matched channel-wise FFT control is evaluated under the same five-seed protocol,
-achieving mean accuracies of 94.46 ± 1.69%, 83.97 ± 11.42%, and 71.27 ± 6.01%
-on FDDC, Celeb-DF(V2), and FF++, respectively. Additional manipulation-specific,
-ablation, and cross-domain experiments are included to examine feature
-contributions, run-to-run stability, and source–target generalization.
+## Datasets
 
-The results indicate that the proposed spatial–frequency fusion strategy provides
-complementary information for deepfake detection, while performance remains
-sensitive to dataset characteristics, manipulation type, initialization, and
-cross-domain distribution shift.
+The framework is evaluated on three benchmark datasets:
+
+- The Face Deepfake Detection Challenge (FDDC)
+- Celeb-DF(V2)
+- FaceForensics++ (FF++)
+
+The experimental protocol preserves the official development and test separation for FDDC, adopts the official Celeb-DF(V2) test list, and maintains the official FaceForensics++ partition assignments for the selected video subset.
+
+## Experimental Evaluation
+
+The experimental evaluation includes:
+
+- Intra-dataset evaluation
+- Five-seed statistical analysis
+- Comparative baseline evaluation
+- Component-level ablation
+- Matched per-channel FFT comparison
+- Exploratory quaternion-axis sensitivity analysis
+- Manipulation-specific evaluation
+- Cross-domain generalization
+- Cross-compression evaluation
+- Stage-wise computational latency analysis
+
+Repeated evaluations use random seeds 42, 123, 2026, 7, and 99.
+
+The findings characterize the contribution of spatial–frequency feature fusion while identifying limitations associated with class imbalance, dataset shift, manipulation characteristics, and training variability. Detailed quantitative results and methodological descriptions are reported in the associated manuscript.
